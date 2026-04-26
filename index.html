@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>💗 Love Story 💗</title>
+
+<style>
+body{
+margin:0;
+font-family:Arial;
+text-align:center;
+color:white;
+background:linear-gradient(-45deg,#ff4d6d,#ff99ac,#ff758f,#ffb3c1);
+background-size:400% 400%;
+animation:bg 10s ease infinite;
+overflow-x:hidden;
+}
+
+@keyframes bg{
+0%{background-position:0% 50%}
+50%{background-position:100% 50%}
+100%{background-position:0% 50%}
+}
+
+.page{display:none;}
+.active{display:block;}
+
+.container{
+padding:20px;
+min-height:100vh;
+display:flex;
+flex-direction:column;
+align-items:center;
+justify-content:center;
+}
+
+input{
+padding:10px;
+border:none;
+border-radius:10px;
+font-size:18px;
+}
+
+button{
+margin-top:10px;
+padding:12px 20px;
+border:none;
+border-radius:12px;
+font-size:18px;
+background:red;
+color:white;
+cursor:pointer;
+}
+
+.box{
+background:rgba(0,0,0,0.25);
+padding:12px;
+margin:10px;
+border-radius:15px;
+width:90%;
+}
+
+/* ===== LETTER ===== */
+.letter{
+background:white;
+color:#ff4d6d;
+padding:20px;
+border-radius:15px;
+width:90%;
+box-shadow:0 0 20px rgba(0,0,0,0.3);
+text-align:left;
+line-height:1.6;
+}
+
+/* ===== FLOATING HEARTS ===== */
+.heart{
+position:fixed;
+bottom:-20px;
+font-size:20px;
+color:pink;
+animation:floatUp 6s linear infinite;
+}
+
+@keyframes floatUp{
+to{transform:translateY(-110vh);opacity:0}
+}
+
+/* typing cursor */
+.cursor{
+display:inline-block;
+animation:blink 0.7s infinite;
+}
+@keyframes blink{50%{opacity:0}}
+
+</style>
+</head>
+
+<body>
+
+<!-- ===== PAGE 1 PASSWORD ===== -->
+<div id="p1" class="page active">
+<div class="container">
+
+<h1>🎀 Enter Password 🎀</h1>
+
+<input type="password" id="pass">
+<button onclick="login()">Open 💗</button>
+
+</div>
+</div>
+
+<!-- ===== PAGE 2 TIMER ===== -->
+<div id="p2" class="page">
+<div class="container">
+
+<h1>💗🎀 Our Time 🎀💗</h1>
+
+<div class="box">
+From 28/6/2024:
+<div id="t1"></div>
+</div>
+
+<div class="box">
+From 7/7/2024:
+<div id="t2"></div>
+</div>
+
+<h2 style="cursor:pointer" onclick="goNext()"> CLICK HERE 🫣🎁 </h2>
+
+</div>
+</div>
+
+<!-- ===== PAGE 3 LETTER ===== -->
+<div id="p3" class="page">
+<div class="container">
+
+<h2>💍 لسه مكملين</h2>
+
+<div class="letter" id="letter"></div>
+
+<br>
+<h3>💗💗 بحبك اوييي</h3>
+
+</div>
+</div>
+
+<script>
+
+// ===== PASSWORD =====
+function login(){
+if(document.getElementById("pass").value==="1111"){
+show(2);
+startTimer();
+}else{
+alert("Wrong 😢");
+}
+}
+
+// ===== PAGE SWITCH =====
+function show(n){
+document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+document.getElementById("p"+n).classList.add("active");
+}
+
+// ===== TIMER =====
+function startTimer(){
+setInterval(()=>{
+
+let d1=new Date("2024-06-28");
+let d2=new Date("2024-07-07");
+let now=new Date();
+
+function format(ms){
+let s=Math.floor(ms/1000)%60;
+let m=Math.floor(ms/1000/60)%60;
+let h=Math.floor(ms/1000/60/60)%24;
+let d=Math.floor(ms/1000/60/60/24);
+return `${d} days ${h}h ${m}m ${s}s`;
+}
+
+document.getElementById("t1").innerText=format(now-d1);
+document.getElementById("t2").innerText=format(now-d2);
+
+},1000);
+}
+
+// ===== NEXT PAGE =====
+function goNext(){
+show(3);
+typeWriter();
+hearts();
+}
+
+// ===== TYPEWRITER =====
+function typeWriter(){
+let text = `هنا هيكون في هابي مسدج
+ `;
+
+let i=0;
+let box=document.getElementById("letter");
+
+function typing(){
+if(i<text.length){
+box.innerHTML+=text[i];
+i++;
+setTimeout(typing,35);
+}
+}
+typing();
+}
+
+// ===== FLOATING HEARTS =====
+function hearts(){
+setInterval(()=>{
+let h=document.createElement("div");
+h.className="heart";
+h.innerHTML="💗";
+h.style.left=Math.random()*100+"vw";
+h.style.fontSize=(Math.random()*20+10)+"px";
+document.body.appendChild(h);
+setTimeout(()=>h.remove(),6000);
+},200);
+}
+
+</script>
+
+</body>
+  </html>
